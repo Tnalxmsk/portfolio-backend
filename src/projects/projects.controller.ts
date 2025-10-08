@@ -26,8 +26,8 @@ export class ProjectsController {
     return this.projectsService.createProject(body);
   }
 
-  /*@Get(':id')
+  @Get(':id')
   getProjectDetailById(@Param('id', ParseIntPipe) id: number) {
     return this.projectsService.getProjectDetailById(id);
-  }*/
+  }
 }
