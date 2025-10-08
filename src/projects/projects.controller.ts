@@ -10,18 +10,28 @@ import { ProjectsService } from './projects.service';
 import { CreateProjectDto } from './dto/create-project.dto';
 import { plainToInstance } from 'class-transformer';
 import { GetAllProjectDto } from './dto/get-all-project.dto';
+import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 
+@ApiTags('프로젝트')
 @Controller('projects')
 export class ProjectsController {
   constructor(private readonly projectsService: ProjectsService) {}
 
   @Get()
+  @ApiOperation({ summary: '프로젝트 전체 조회' })
+  @ApiResponse({ type: GetAllProjectDto, isArray: true })
   getAllProjects() {
     const projects = this.projectsService.getAllProjects();
     return plainToInstance(GetAllProjectDto, projects, {});
   }
 
   @Post()
+  @ApiOperation({ summary: '프로젝트 생성' })
+  @ApiBody({
+    type: CreateProjectDto,
+    description: '프로젝트 생성 Request Body',
+    required: true,
+  })
   postProject(@Body() body: CreateProjectDto) {
     return this.projectsService.createProject(body);
   }
