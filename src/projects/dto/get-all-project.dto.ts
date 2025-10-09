@@ -7,6 +7,7 @@ export class GetAllProjectDto extends PickType(ProjectsModel, [
   'title',
   'subTitle',
   'skills',
+  'image',
 ]) {
   @ApiProperty({
     description: '프로젝트 ID',
@@ -14,6 +15,13 @@ export class GetAllProjectDto extends PickType(ProjectsModel, [
     required: true,
   })
   id: number;
+
+  @ApiProperty({
+    description: '프로젝트 이미지',
+    example: 'https://example.com/image.jpg',
+    required: false,
+  })
+  image: string;
 
   @ApiProperty({
     description: '프로젝트 제목',

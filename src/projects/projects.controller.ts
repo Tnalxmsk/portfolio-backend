@@ -11,6 +11,7 @@ import { CreateProjectDto } from './dto/create-project.dto';
 import { plainToInstance } from 'class-transformer';
 import { GetAllProjectDto } from './dto/get-all-project.dto';
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ProjectDetailDto } from './dto/project-detail.dto';
 
 @ApiTags('프로젝트')
 @Controller('projects')
@@ -38,6 +39,7 @@ export class ProjectsController {
 
   @Get(':id')
   getProjectDetailById(@Param('id', ParseIntPipe) id: number) {
-    return this.projectsService.getProjectDetailById(id);
+    const project = this.projectsService.getProjectDetailById(id);
+    return plainToInstance(ProjectDetailDto, project, {});
   }
 }
