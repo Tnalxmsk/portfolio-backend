@@ -1,9 +1,10 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { ExperienceType } from './const/experienceType.const';
 import { InjectRepository } from '@nestjs/typeorm';
 import { ArrayOverlap, Repository } from 'typeorm';
 import { ExperiencesModel } from './entities/experiences.dto';
 import { CreateExperienceDto } from './dto/create-experience.dto';
+import { UpdateExperienceDto } from './dto/update-experience.dto';
 
 @Injectable()
 export class ExperiencesService {
@@ -53,5 +54,31 @@ export class ExperiencesService {
       startup: counts[ExperienceType.STARTUP] ?? 0,
       program: counts[ExperienceType.PROGRAM] ?? 0,
     };
+  }
+
+  async updateExperience(id: number, body: UpdateExperienceDto) {
+    const experience = await this.experiencesRepository.findOne({
+      where: { id },
+    });
+
+    if (!experience) {
+      throw new NotFoundException(`존재하지 않는 id입니다. ${id}`);
+    }
+
+    Object.assign(experience, body);
+    return await this.experiencesRepository.save(experience);
+  }
+
+  async deleteExperience(id: number) {
+    const experience = await this.experiencesRepository.findOne({
+      where: { id },
+    });
+
+    if (!experience) {
+      throw new NotFoundException(`존재하지 않는 id입니다 ${id}`);
+    }
+
+    await this.experiencesRepository.delete(id);
+    return id;
   }
 }

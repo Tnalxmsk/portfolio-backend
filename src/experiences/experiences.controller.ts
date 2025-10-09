@@ -1,4 +1,14 @@
-import { Body, Controller, Get, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { ExperiencesService } from './experiences.service';
 import { ExperienceType } from './const/experienceType.const';
 import { ApiBody, ApiOperation, ApiQuery, ApiResponse } from '@nestjs/swagger';
@@ -6,6 +16,7 @@ import { GetExperiencesDto } from './dto/get-experiences.dto';
 import { plainToInstance } from 'class-transformer';
 import { CreateExperienceDto } from './dto/create-experience.dto';
 import { GetCountsEachTypeDto } from './dto/get-counts-each-type.dto';
+import { UpdateExperienceDto } from './dto/update-experience.dto';
 
 @Controller('experiences')
 export class ExperiencesController {
@@ -38,5 +49,25 @@ export class ExperiencesController {
   getCountsEachType() {
     const result = this.experiencesService.getCountsEachType();
     return plainToInstance(GetCountsEachTypeDto, result, {});
+  }
+
+  @Patch(':id')
+  @ApiOperation({ summary: '경험 수정' })
+  @ApiBody({ type: UpdateExperienceDto })
+  @ApiResponse({ type: UpdateExperienceDto })
+  patchExperience(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() body: UpdateExperienceDto,
+  ) {
+    const result = this.experiencesService.updateExperience(id, body);
+    return plainToInstance(UpdateExperienceDto, result, {});
+  }
+
+  @Delete(':id')
+  @ApiOperation({ summary: '경험 삭제' })
+  @ApiResponse({ type: Number })
+  deleteExperience(@Param('id', ParseIntPipe) id: number) {
+    const deletedExperienceId = this.experiencesService.deleteExperience(id);
+    return deletedExperienceId;
   }
 }
