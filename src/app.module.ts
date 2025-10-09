@@ -9,6 +9,8 @@ import { ProjectsModule } from './projects/projects.module';
 import { ProjectsModel } from './projects/entities/projects.entity';
 import { UsersModule } from './users/users.module';
 import { UsersModel } from './users/entity/users.entity';
+import { ExperiencesModule } from './experiences/experiences.module';
+import { ExperiencesModel } from './experiences/entities/experiences.dto';
 
 @Module({
   imports: [
@@ -19,7 +21,7 @@ import { UsersModel } from './users/entity/users.entity';
       username: 'postgres',
       password: 'postgres',
       database: 'postgres',
-      entities: [SkillsModel, ProjectsModel, UsersModel],
+      entities: [SkillsModel, ProjectsModel, UsersModel, ExperiencesModel],
       // nest.js에서 db를 자동으로 생성해줌
       // 개발 환경에서는 true가 좋으나
       // 프로덕션 환경에서는 false가 좋음
@@ -29,6 +31,7 @@ import { UsersModel } from './users/entity/users.entity';
     CommonModule,
     ProjectsModule,
     UsersModule,
+    ExperiencesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
