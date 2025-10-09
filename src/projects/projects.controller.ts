@@ -1,9 +1,11 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   ParseIntPipe,
+  Patch,
   Post,
 } from '@nestjs/common';
 import { ProjectsService } from './projects.service';
@@ -12,6 +14,7 @@ import { plainToInstance } from 'class-transformer';
 import { GetAllProjectDto } from './dto/get-all-project.dto';
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { ProjectDetailDto } from './dto/project-detail.dto';
+import { UpdateProjectDto } from './dto/update-project.dto';
 
 @ApiTags('프로젝트')
 @Controller('projects')
@@ -43,5 +46,28 @@ export class ProjectsController {
   getProjectDetailById(@Param('id', ParseIntPipe) id: number) {
     const project = this.projectsService.getProjectDetailById(id);
     return plainToInstance(ProjectDetailDto, project, {});
+  }
+
+  @Patch(':id')
+  @ApiOperation({ summary: '프로젝트 수정' })
+  @ApiBody({
+    type: UpdateProjectDto,
+    description: '게시글 수정 Request Body',
+    required: true,
+  })
+  patchProject(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() body: UpdateProjectDto,
+  ) {
+    const updatedProject = this.projectsService.updateProject(id, body);
+    return plainToInstance(ProjectDetailDto, updatedProject, {});
+  }
+
+  @Delete(':id')
+  @ApiOperation({ summary: '프로젝트 삭제' })
+  @ApiResponse({ type: Number })
+  deleteProject(@Param('id', ParseIntPipe) id: number) {
+    const deletedProjectId = this.projectsService.deleteProject(id);
+    return deletedProjectId;
   }
 }
