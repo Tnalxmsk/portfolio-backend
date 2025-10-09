@@ -14,7 +14,7 @@ export class SkillsService {
 
   // todo: 중복 카테고리 넣을 때 예외처리 어노테이션 만들기
   async getSkills(categories: CategoryEnum[]) {
-    if (categories.length === 0) {
+    if (!categories) {
       return await this.skillsRepository.find();
     }
     return this.getSkillsGroupedByCategory(categories);
