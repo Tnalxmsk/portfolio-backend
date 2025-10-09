@@ -32,4 +32,26 @@ export class ExperiencesService {
     const experience = this.experiencesRepository.create(body);
     return this.experiencesRepository.save(experience);
   }
+
+  async getCountsEachType() {
+    const counts = {} as Record<ExperienceType, number>;
+
+    for (const type of Object.values(ExperienceType)) {
+      counts[type] = await this.experiencesRepository.count({
+        where: {
+          experienceType: ArrayOverlap([type]),
+        },
+      });
+    }
+    const all = await this.experiencesRepository.count();
+
+    return {
+      all,
+      competition: counts[ExperienceType.COMPETITION] ?? 0,
+      club: counts[ExperienceType.CLUB] ?? 0,
+      contest: counts[ExperienceType.CONTEST] ?? 0,
+      startup: counts[ExperienceType.STARTUP] ?? 0,
+      program: counts[ExperienceType.PROGRAM] ?? 0,
+    };
+  }
 }

@@ -5,6 +5,7 @@ import { ApiBody, ApiOperation, ApiQuery, ApiResponse } from '@nestjs/swagger';
 import { GetExperiencesDto } from './dto/get-experiences.dto';
 import { plainToInstance } from 'class-transformer';
 import { CreateExperienceDto } from './dto/create-experience.dto';
+import { GetCountsEachTypeDto } from './dto/get-counts-each-type.dto';
 
 @Controller('experiences')
 export class ExperiencesController {
@@ -29,5 +30,13 @@ export class ExperiencesController {
   postExperience(@Body() body: CreateExperienceDto) {
     const experience = this.experiencesService.createExperience(body);
     return plainToInstance(CreateExperienceDto, experience, {});
+  }
+
+  @Get('counts')
+  @ApiOperation({ summary: '타입별 count 조회' })
+  @ApiResponse({ type: GetCountsEachTypeDto })
+  getCountsEachType() {
+    const result = this.experiencesService.getCountsEachType();
+    return plainToInstance(GetCountsEachTypeDto, result, {});
   }
 }
