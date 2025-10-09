@@ -44,4 +44,16 @@ export class SkillsService {
 
     return groupedSkills;
   }
+
+  async deleteSkill(id: number) {
+    const existingSkill = await this.skillsRepository.findOne({
+      where: { id },
+    });
+
+    if (!existingSkill) {
+      throw new BadRequestException('존재하지 않는 스킬입니다.');
+    }
+    await this.skillsRepository.delete(id);
+    return id;
+  }
 }

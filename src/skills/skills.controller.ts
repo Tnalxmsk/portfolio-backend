@@ -1,8 +1,11 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  Param,
   ParseArrayPipe,
+  ParseIntPipe,
   Post,
   Query,
 } from '@nestjs/common';
@@ -42,5 +45,13 @@ export class SkillsController {
   @ApiResponse({ type: CreateSkillDto })
   postSkill(@Body() body: CreateSkillDto) {
     return this.skillsService.saveSkill(body);
+  }
+
+  @Delete(':id')
+  @ApiOperation({ summary: '스킬 삭제' })
+  @ApiResponse({ type: Number })
+  deleteSkill(@Param('id', ParseIntPipe) id: number) {
+    const deleteSkillId = this.skillsService.deleteSkill(id);
+    return deleteSkillId;
   }
 }
