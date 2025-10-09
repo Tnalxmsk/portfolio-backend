@@ -38,6 +38,8 @@ export class ProjectsController {
   }
 
   @Get(':id')
+  @ApiOperation({ summary: '프로젝트 상세 조회' })
+  @ApiResponse({ type: ProjectDetailDto })
   getProjectDetailById(@Param('id', ParseIntPipe) id: number) {
     const project = this.projectsService.getProjectDetailById(id);
     return plainToInstance(ProjectDetailDto, project, {});
