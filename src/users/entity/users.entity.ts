@@ -1,10 +1,13 @@
 import { Column, Entity } from 'typeorm';
 import { BaseModel } from '../../common/entities/base.entity';
 import { IsEmail, IsString } from 'class-validator';
+import { Exclude } from 'class-transformer';
 
 @Entity()
 export class UsersModel extends BaseModel {
-  @Column()
+  @Column({
+    nullable: true,
+  })
   @IsString()
   name: string;
 
@@ -14,9 +17,20 @@ export class UsersModel extends BaseModel {
 
   @Column()
   @IsString()
+  @Exclude({
+    toPlainOnly: true,
+  })
+  password: string;
+
+  @Column({
+    nullable: true,
+  })
+  @IsString()
   phoneNumber: string;
 
-  @Column()
+  @Column({
+    nullable: true,
+  })
   @IsString()
   address: string;
 }
