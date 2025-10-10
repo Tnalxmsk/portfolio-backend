@@ -12,9 +12,16 @@ import { ProjectsService } from './projects.service';
 import { CreateProjectDto } from './dto/create-project.dto';
 import { plainToInstance } from 'class-transformer';
 import { GetAllProjectDto } from './dto/get-all-project.dto';
-import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiBody,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { ProjectDetailDto } from './dto/project-detail.dto';
 import { UpdateProjectDto } from './dto/update-project.dto';
+import { IsPublic } from '../common/decorator/is-public.decorator';
 
 @ApiTags('프로젝트')
 @Controller('projects')
@@ -22,6 +29,7 @@ export class ProjectsController {
   constructor(private readonly projectsService: ProjectsService) {}
 
   @Get()
+  @IsPublic()
   @ApiOperation({ summary: '프로젝트 전체 조회' })
   @ApiResponse({ type: GetAllProjectDto, isArray: true })
   getAllProjects() {
@@ -30,6 +38,7 @@ export class ProjectsController {
   }
 
   @Post()
+  @ApiBearerAuth('access-token')
   @ApiOperation({ summary: '프로젝트 생성' })
   @ApiBody({
     type: CreateProjectDto,
@@ -41,6 +50,7 @@ export class ProjectsController {
   }
 
   @Get(':id')
+  @IsPublic()
   @ApiOperation({ summary: '프로젝트 상세 조회' })
   @ApiResponse({ type: ProjectDetailDto })
   getProjectDetailById(@Param('id', ParseIntPipe) id: number) {
@@ -49,6 +59,7 @@ export class ProjectsController {
   }
 
   @Patch(':id')
+  @ApiBearerAuth('access-token')
   @ApiOperation({ summary: '프로젝트 수정' })
   @ApiBody({
     type: UpdateProjectDto,
@@ -64,6 +75,7 @@ export class ProjectsController {
   }
 
   @Delete(':id')
+  @ApiBearerAuth('access-token')
   @ApiOperation({ summary: '프로젝트 삭제' })
   @ApiResponse({ type: Number })
   deleteProject(@Param('id', ParseIntPipe) id: number) {
